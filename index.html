@@ -66,6 +66,33 @@
   </div>
 </section>
 
+<section id="analysis" class="reveal">
+  <div class="text">
+    <div class="kicker">Analysis</div>
+    <h2>Adapters specialize without annotations</h2>
+    <p>The video below follows one training demonstration through four adapters, where each column is an adapter&rsquo;s router weight relative to its average. We gave them the names Reach, Grasp, Carry, and Release only after training, based on when each adapter is used. Without any phase labels, each adapter comes to be tied to a distinct part of manipulation.</p>
+    <figure class="adapter-clip">
+      <div class="video-slot plain" data-src="static/videos/adapters.mp4">
+        <div class="ph"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5z"/></svg><code>adapters.mp4</code></div>
+      </div>
+    </figure>
+    <p class="after-fig">In contrast, no adapter is tied to a specific task. The UMAP below shows the change that a single adapter makes to the generated action chunk at each frame of the training demonstrations. Points cluster by adapter rather than by task, indicating that each adapter changes the action in its own way and is shared across tasks.</p>
+    <figure class="umap-row">
+      <div class="swap">
+        <img class="on" src="static/images/umap_a.png" alt="UMAP points colored by adapter: each adapter forms its own cluster.">
+        <img src="static/images/umap_b.png" alt="UMAP points colored by task, with opacity proportional to router weight: each cluster mixes many tasks.">
+      </div>
+      <figcaption class="umap-side">
+        <div class="seg" role="tablist" aria-label="UMAP coloring" id="umap-seg">
+      <button role="tab" aria-selected="true" data-i="0">Color by adapter</button>
+      <button role="tab" aria-selected="false" data-i="1">Color by task</button>
+    </div>
+        <p class="umap-cap" id="umap-cap"></p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
 <section id="real" class="reveal">
   <div class="text">
     <div class="kicker">Real-world results</div>
@@ -114,33 +141,6 @@
   <div class="text">
     <div id="sim-bars" aria-live="polite" style="margin-top: var(--gap)"></div>
     <div class="table-note">Average success rate (%), 50 episodes per task.</div>
-  </div>
-</section>
-
-<section id="analysis" class="reveal">
-  <div class="text">
-    <div class="kicker">Analysis</div>
-    <h2>Adapters specialize without annotations</h2>
-    <p>The video below follows one training demonstration through four adapters, where each column is an adapter&rsquo;s router weight relative to its average. We gave them the names Reach, Grasp, Carry, and Release only after training, based on when each adapter is used. Without any phase labels, each adapter comes to be tied to a distinct part of manipulation.</p>
-    <figure class="adapter-clip">
-      <div class="video-slot plain" data-src="static/videos/adapters.mp4">
-        <div class="ph"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5z"/></svg><code>adapters.mp4</code></div>
-      </div>
-    </figure>
-    <p class="after-fig">In contrast, no adapter is tied to a specific task. The UMAP below shows the change that a single adapter makes to the generated action chunk at each frame of the training demonstrations. Points cluster by adapter rather than by task, indicating that each adapter changes the action in its own way and is shared across tasks.</p>
-    <figure class="umap-row">
-      <div class="swap">
-        <img class="on" src="static/images/umap_a.png" alt="UMAP points colored by adapter: each adapter forms its own cluster.">
-        <img src="static/images/umap_b.png" alt="UMAP points colored by task, with opacity proportional to router weight: each cluster mixes many tasks.">
-      </div>
-      <figcaption class="umap-side">
-        <div class="seg" role="tablist" aria-label="UMAP coloring" id="umap-seg">
-      <button role="tab" aria-selected="true" data-i="0">Color by adapter</button>
-      <button role="tab" aria-selected="false" data-i="1">Color by task</button>
-    </div>
-        <p class="umap-cap" id="umap-cap"></p>
-      </figcaption>
-    </figure>
   </div>
 </section>
 

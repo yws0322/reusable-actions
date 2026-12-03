@@ -715,6 +715,11 @@ def main():
          (3.4 * KB, '**2. Dictionary learning**: The chosen adapters are trained through their mix.'),
          (6.2 * KB, '**3. Router learning**: A router learns to predict that choice from the input.')])
     R = 360 / 976; S = 480 / 976
+    add('adapters_stmt', scene_statement,
+        'Without any **phase labels**, each adapter learns\na **distinct part** of manipulation.', 4.6)
+    add('adapters', scene_clip, ROOT / 'static/videos/adapters.mp4', 'What the adapters learn',
+        'Each adapter is tied to a part of manipulation',
+        'Names are given after training, based on when each adapter is used.')
     add('results_stmt', scene_statement,
         'Ours performs well on **unseen tasks**,\nboth on a **real robot** and in **simulation**.', 4.6)
     add('real_pot', scene_compare, real / 'real_paper_pot_lid.mp4', 2, 'Real robot',
@@ -726,11 +731,6 @@ def main():
         'Two steps that are **never performed together** in training.',
         'Success over 50 trials:  **Ours 70%**  vs  π0.5-LoRA 52%', '6×', R)
     add('chart', scene_chart)
-    add('adapters_stmt', scene_statement,
-        'Without any **phase labels**, each adapter learns\na **distinct part** of manipulation.', 4.6)
-    add('adapters', scene_clip, ROOT / 'static/videos/adapters.mp4', 'What the adapters learn',
-        'Each adapter is tied to a part of manipulation',
-        'Names are given after training, based on when each adapter is used.')
 
     durs = [dur_of(p) for p in plan]
     inputs = sum([['-i', str(p)] for p in plan], [])
