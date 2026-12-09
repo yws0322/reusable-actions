@@ -90,6 +90,7 @@ h1 {
 .authors { font-size: 1.1rem; font-weight: 500; }
 .authors span { display: inline-block; margin: 0 0.55em; }
 .authors sup { font-weight: 400; color: var(--muted); margin-left: 1px; }
+.authors a { color: inherit; }
 .affil { margin-top: 0.65rem; color: var(--ink-2); }
 .eq { margin-top: 0.15rem; font-size: 0.72rem; color: var(--muted); }
 
