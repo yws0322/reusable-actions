@@ -4,3 +4,4 @@ tools/_adapter_build/
 tools/fonts/
 __pycache__/
 .DS_Store
+tools/
